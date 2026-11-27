@@ -1,8 +1,10 @@
 # Ball & Plate — vision-based balancing of a ball on a tilting plate
 
 A two-axis balancing machine. A webcam tracks an orange ping-pong ball on a plate that two hobby servos
-can tilt. Software running on a PC estimates the ball's position and velocity and moves the servos to bring the ball to the
-centre of the plate and hold it there.
+can tilt. Software running on a PC estimates the ball's position and
+velocity and moves the servos to bring the ball to the centre of the plate and hold it there.
+The whole structure is 3D printed: only the servos, the electronics, the webcam, the push rods, the ball
+joints and the screws are bought parts.
 
 The project covers the whole chain: mechanical design and 3D printing, electronics, Arduino firmware,
 computer vision, state estimation, system identification and feedback control.
@@ -87,10 +89,11 @@ flowchart LR
 ```
 
 ### Mechanics
+- **Fully 3D printed:** base, covers, camera portal and support, pylon, gimbal, plate, servo levers,
+  plate mounts and marker holders are all printed parts, designed in SolidWorks.
 - 210 × 210 mm plate (200 × 200 mm usable) on a **3D-printed two-axis gimbal (universal joint)**.
 - Two MG996R servos, each with a lever and a push rod acting on the plate 75 mm from the gimbal axis.
 - The camera sits on a portal above the plate. Four ArUco markers on printed side holders mark the plate.
-- Designed in SolidWorks over many revisions (v01 → v023).
 
 <p align="center">
   <img src="docs/images/assembly.gif" width="70%" alt="The machine assembling itself from a fully exploded view">
@@ -216,11 +219,11 @@ plate level and starts when the ball rests at least R mm from the centre. FFmpeg
 
 ## How it was built
 
-I built and tested the machine and directed its design. I worked with AI assistants (OpenAI Codex and
-Anthropic Claude) on the software and on parts of the CAD work. My role was the concept, 3D printing
-and assembly, the experiments, and deciding what to try next from what the hardware actually did. Several of the
-key fixes above came from observing the real system. The project taught me how important it is to
-verify a model's suggestions against the physical machine.
+I designed the machine in SolidWorks, then 3D printed, assembled and wired it. I set up
+the camera, the markers and the servos and tested the machine run by run: the result of each test
+decided the next change, in the mechanics as well as in the software. I defined how the software should
+work and developed it with AI assistants (OpenAI Codex and Anthropic Claude), which I used to write and
+debug the code.
 
 ## License
 
