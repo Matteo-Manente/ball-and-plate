@@ -35,13 +35,21 @@ All commands are run in PowerShell, in the project folder.
    ```
 4. **Active run**: power supply on, ball on the plate.
    ```
-   .venv\Scripts\python balance.py --active --duration 30 --wait-radius 60
+   .venv\Scripts\python balance.py --active --on-sight --record
    ```
-   The program waits until it sees the markers, arms the servos with the plate level and waits for the
-   ball to rest at least 60 mm from the centre; then it balances. It stops with Q/ESC in the window,
-   with Ctrl+C, at the end of the duration, or if the ball leaves the plate or is no longer seen.
-   On exit the plate returns level and the pulses are switched off.
+   The program waits until it sees the markers, arms the servos with the plate level and starts as
+   soon as the ball is on the plate. The run lasts at most 60 s (`--duration`) and ends earlier, by
+   itself, once the ball has stayed within 3 mm of the centre for 2 s (`--until-settled S` changes the
+   2 s; `--fixed-duration` always runs the whole duration, for comparing configurations). It also
+   stops with Q/ESC in the window, with Ctrl+C, or if the ball leaves the plate or is no longer seen.
+   On exit the plate returns level and the pulses are switched off. `--record` saves what the vision
+   sees (markers, centre, ball and its trail, numbers) to `log/<run>_vision.mp4`.
 5. **Plot of a run**: `.venv\Scripts\python analysis\plot_log.py log\<file>_active.jsonl`.
+
+To start while the ball is still moving, use `--on-sight` instead of `--wait-radius`: the servos are
+armed with the plate level and the control starts as soon as the ball is seen inside the plate for 3
+frames in a row (about 0.1 s), even if it is rolling. Put it down or roll it in gently: a ball entering
+at 350–550 mm/s crosses the plate in half a second and cannot be stopped.
 
 Other options: `--target X Y` (mm), `--circle R T` (circular path), `--source monitor` (uses the
 earlier marker monitor instead of the webcam), `--no-window`.
@@ -300,6 +308,85 @@ The tape joint had been checked and pressed down.
 
 Done on 25/11: firmware uploaded (test passed) and travel checked without the ball. CH0 is linear up
 to ±180 µs, CH1 up to +220 and −230 µs, with no end of travel. The unstick mode is active with 80 µs.
+
+### Integral gain and thrown starts (27/11)
+
+Configuration of run 30 (kp 24, kd 8, ki 1.5), 30 s runs, statistics from `analysis/run_stats.py`.
+In the simulator, with the ball starting at rest, doubling ki to 3 looked like a clear gain
+(`analysis/compare_gains_sim.py`: median 0.92 mm and 91 % within 2 mm, against 1.45 mm and 75 %).
+
+| Run | Change | Start | Median, last 10 s | Within 2 mm, last 10 s | Integral at the end (x, y) |
+|---|---|---|---|---|---|
+| 13:25 | none (reference) | at rest, `--wait-radius 60` | 1.50 mm | 72 % | +20, −25 mm/s² |
+| 15:46 | ki 3 | thrown, `--on-sight` | 1.92 mm | 52 % | +93, −95 |
+| 15:48 | ki 3, integral only within 10 mm | thrown | 2.08 mm | 45 % | +150 (limit), −90 |
+| 15:52 | none (check) | thrown | **1.46 mm** | **77 %** | +12, −24 |
+| 15:56 | integral paused above 80 mm/s | thrown | 3.63 mm | 23 % | −5, −147 (limit) |
+
+- **ki 3 is worse on the real plate.** The integral grows to 100–150 mm/s² and stays there: the plate
+  is held tilted by about 40–70 µs while the ball, held by the friction of the cardboard, stays 2–5 mm
+  off the centre. The simulator, with the ball starting at rest, did not show this.
+- **The level of the plate has not moved.** The check run with ki 1.5 gives the same integral and the
+  same mean commands as in the morning (1533/1186 µs against 1536/1192 µs). So the large integrals
+  come from ki 3, not from the mechanics.
+- **Thrown starts work.** The ball enters at 37–110 mm from the centre, overshoots to about 95 mm on
+  the other side and is within 5 mm after 2.5–4 s. Two throws that were too fast (350 and 550 mm/s)
+  crossed the plate in 0.3–0.5 s and left it even with the servos at the limit.
+- **Integral paused while the ball is fast** (`control.integral_max_speed_mm_s`, new, 0 = off). In
+  run 15:52 the Y integral wound up to +45 during the throw and took about 12 s to come back to −25.
+  The pause stops that, but in simulation (`analysis/compare_throw_sim.py`, 6 throws × 3 level
+  errors) it brings no clear benefit, and in the real run 15:56 the ball stopped at y ≈ −5/−8 mm for
+  20 s while the Y integral went to its limit. It is the same place as the groove of run 29, about
+  7 mm below the centre. The pause stays off.
+- **Conclusion:** `config.json` keeps ki 1.5. The spread between runs with the same configuration is
+  as large as the effect of these changes, so one run is not enough to judge a small change. The
+  surface (a hard, flat plate) still matters more than the gains.
+- Fixes: `config.json` files saved by PowerShell with a BOM are now read correctly. With `--on-sight`,
+  a first frame without the ball no longer stops the program: the plate stays level until it is seen.
+
+### Filmed runs, dither and runs that end when the ball settles (27/11, late afternoon)
+
+60 s runs filmed with the phone and recorded with `--record` (ball rolled in, `--on-sight`):
+
+| Run | Change | Stable after | Median 3–10 / 10–20 / 20–40 / 40–60 s (mm) | Last 10 s |
+|---|---|---|---|---|
+| 16:02 | ki 1.5, dither 8 | 15 s | 4.31 / 2.52 / 1.58 / 1.37 | 1.21 mm, 92 % within 2 mm |
+| 16:05 | same | — | 2.68 / 2.00 / 1.73 / 2.23 | 2.77 mm |
+| 16:07 | same | — | 4.63 / 2.94 / 2.11 / 2.84 | 2.42 mm |
+| 16:09 | dither 15 | 2 s | 2.06 / 1.50 / 1.23 / 1.13 | 1.15 mm, 89 % within 2 mm |
+| 16:12 | dither 15 | 2 s | 1.19 / 1.86 / 1.86 / 1.24 | 1.28 mm |
+
+- With dither 8 the integral needed 10–20 s to find the "level" for the ball, and that level changed
+  from run to run (final X integral +133, +51, +8). With dither 15 the ball sticks less and the
+  integrals stayed within ±25. The command changes by about 30 µs per frame instead of 16.
+- **Light matters again.** Run 16:16 (same settings as 16:09/16:12, same commands on replay) oscillated
+  by ±3–5 mm and never settled: position noise 0.14 mm and marker jitter 0.75 px against 0.07 mm and
+  0.25–0.5 px, as the daylight faded. With the side lamp on, the noise went back to 0.07 mm.
+- The recording thread costs nothing measurable during active runs (latency 12–13 ms).
+
+**Runs that end when the ball settles** (the new default: within 3 mm for 2 s):
+
+| Configuration | Ended after |
+|---|---|
+| ki 1.5, dither 15 | 32 s, 52 s (the second with `x.pwm_level` 1544) |
+| **ki 3, dither 15, integral paused above 50 mm/s** | **8.6 s, 12.2 s, 18.9 s** |
+| ki 4.5, same | never (60 s): Y integral at its limit, the plate hunting |
+
+- Moving `x.pwm_level` to the mean of the day (1544) did not help: in that run the X integral went the
+  other way (−97). The level needed to hold the ball shifts by ±50 µs from run to run, so the integral
+  must be fast enough to find it each time; ki 3 is the best compromise.
+- The pause of the integral (`integral_max_speed_mm_s`) now uses the total ball speed: with the speed
+  along each axis, a diagonal throw still wound up the X integral to +57 (it moved at only 40 mm/s
+  along X).
+- The ball tends to stop 2–5 mm from the centre, sometimes on one side and sometimes on the other: after
+  many runs the cardboard probably has a small hollow at the centre.
+- **`config.json` now has ki 3, dither 15 µs and `integral_max_speed_mm_s` 50.** A hard, flat surface
+  is still the next real improvement.
+
+With the new `config.json`: 16:36 ended after 14.5 s (start 95 mm). **16:37 is the best run of the day
+and the one used for the video:** the ball rolled in 106 mm from the centre, was within 3 mm after
+4.3 s and the run ended by itself 2 s later. After the servos were switched off the ball stayed at
+(0.8, −0.7) mm. Log `20261127_163730_active.jsonl`, vision video `20261127_163730_active_vision_h264.mp4`.
 
 ## Troubleshooting
 

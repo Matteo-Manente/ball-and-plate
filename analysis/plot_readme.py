@@ -1,6 +1,7 @@
 ﻿"""English figure of one run for the README.
 
-python analysis/plot_readme.py data/run30_20261125_171115.jsonl docs/images/run30_response.png
+python analysis/plot_readme.py data/run_20261127_160923_hold60s.jsonl docs/images/run_hold60s_response.png
+The statistics use the last 10 s of the run duration stored in the log header.
 """
 import json
 import sys
@@ -10,10 +11,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-src = sys.argv[1] if len(sys.argv) > 1 else "data/run30_20261125_171115.jsonl"
-out = sys.argv[2] if len(sys.argv) > 2 else "docs/images/run30_response.png"
+src = sys.argv[1] if len(sys.argv) > 1 else "data/run_20261127_160923_hold60s.jsonl"
+out = sys.argv[2] if len(sys.argv) > 2 else "docs/images/run_hold60s_response.png"
 
 rows = [json.loads(l) for l in open(src, encoding="utf-8")]
+header = next(x for x in rows if x.get("type") == "header")
 r = [x for x in rows if "t" in x and x.get("pos")]
 t = np.array([x["t"] for x in r])
 p = np.array([x["pos"] for x in r])
@@ -21,7 +23,7 @@ b = np.array([x["target"] for x in r])
 u = np.array([x["pwm"] for x in r])
 e = np.hypot(*(p - b).T)
 
-duration = 30.0
+duration = min(float(header["args"]["duration"]), float(t[-1]))
 last = (t > duration - 10) & (t <= duration)
 med, mx, q2 = np.median(e[last]), e[last].max(), np.mean(e[last] < 2.0)
 
@@ -50,7 +52,7 @@ ax[2].legend(loc="upper right", ncol=2, framealpha=1)
 
 for a in ax:
     a.grid(alpha=.3)
-fig.suptitle(f"Closed-loop run: ball released {e[0]:.0f} mm from the centre")
+fig.suptitle(f"Closed-loop run: ball rolled onto the plate {e[0]:.0f} mm from the centre")
 fig.tight_layout()
 fig.savefig(out, dpi=110)
 print(out, f"median {med:.2f} max {mx:.2f} within2 {q2:.3f}")

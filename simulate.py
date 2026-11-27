@@ -88,10 +88,11 @@ class Plant:
         return tuple(self.p + self.rng.normal(scale=self.noise, size=2))
 
 
-def simulate(cfg, p0=(60.0, -40.0), duration=20.0, seed=1, **plant):
+def simulate(cfg, p0=(60.0, -40.0), duration=20.0, seed=1, v0=(0.0, 0.0), **plant):
     rng = np.random.default_rng(seed)
     pl = Plant(cfg, rng, **plant)
     pl.p = np.array(p0, float)
+    pl.v = np.array(v0, float)     # initial speed, e.g. a ball rolled or thrown onto the plate
     ctl = Controller(cfg, eeprom_center=pl.center)
     dt = 0.001
     frame_dt = 1 / 30

@@ -23,3 +23,8 @@ review_*.png
 
 # Local SolidWorks render workspace
 render_work/
+
+# Full-length videos (too large for the repository; the README uses a short GIF in docs/images/)
+media/
+*.mp4
+*.MOV

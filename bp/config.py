@@ -44,6 +44,9 @@ class Control:
     ki: float = 3.0       # 1/s^3
     integral_zone_mm: float = 40.0
     integral_max_mm_s2: float = 60.0    # maximum contribution of the integral (mm/s^2)
+    # The integrals grow only while the total (Kalman) ball speed is below this (mm/s), so a throw or a
+    # large transient does not wind them up. 0 = off.
+    integral_max_speed_mm_s: float = 0.0
     accel_max_mm_s2: float = 260.0      # saturation of the requested acceleration
     # Dead band: below this error (mm) the integral does not grow
     deadband_mm: float = 1.0
@@ -133,7 +136,7 @@ def load(path: str | Path | None = None) -> Config:
         path = Path(__file__).resolve().parents[1] / "config.json"
     path = Path(path)
     if path.exists():
-        _apply(cfg, json.loads(path.read_text(encoding="utf-8")))
+        _apply(cfg, json.loads(path.read_text(encoding="utf-8-sig")))
     return cfg
 
 

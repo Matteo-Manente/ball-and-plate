@@ -157,7 +157,10 @@ class Controller:
             pp, vp = pred[i]
             e = pp - self.target[i]
             # conditional integral: only near the target and when not saturated
-            if abs(e) < c.integral_zone_mm and abs(e) > c.deadband_mm:
+            # total ball speed, not the speed along this axis: a diagonal throw must pause both integrals
+            slow = (c.integral_max_speed_mm_s <= 0
+                    or math.hypot(estimate[0][1], estimate[1][1]) < c.integral_max_speed_mm_s)
+            if abs(e) < c.integral_zone_mm and abs(e) > c.deadband_mm and slow:
                 self.integ[i] += c.ki * e * dt
             lim_i = c.integral_max_mm_s2
             self.integ[i] = max(-lim_i, min(lim_i, self.integ[i]))

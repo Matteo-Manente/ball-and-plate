@@ -8,6 +8,12 @@ The project covers the whole chain: mechanical design and 3D printing, electroni
 computer vision, state estimation, system identification and feedback control.
 
 <p align="center">
+  <img src="docs/images/demo_side_by_side.gif" width="96%" alt="The ball is rolled onto the plate and brought to rest in the centre; left: the machine, right: what the vision sees">
+  <br><sub>Left: the machine. Right: what the vision sees (markers, plate centre, detected ball and its trail).
+  The ball is rolled in about 100 mm from the centre and is at rest in the centre after 4.3 s.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/render_overview.png" width="48%" alt="CAD render of the machine">
   <img src="docs/images/camera_frame.jpg" width="48%" alt="Camera view with the four ArUco markers and the detected ball">
 </p>
@@ -16,22 +22,27 @@ computer vision, state estimation, system identification and feedback control.
 
 ## Result
 
-The ball is released 134 mm from the centre. It reaches the centre in about 2 s and is then held there:
+The ball is rolled onto the plate, already moving, and the control starts as soon as it is seen.
 
-<p align="center"><img src="docs/images/run30_response.png" width="80%" alt="Ball position, error and servo commands during a run"></p>
+| | Run that ends when the ball is at rest (the clip above) | 60 s run |
+|---|---|---|
+| Start | rolled in ≈ 100 mm from the centre | rolled in ≈ 64 mm from the centre |
+| Within 5 mm of the centre after | 3.7 s | ≈ 2 s |
+| At rest (within 3 mm for 2 s in a row) from | **4.3 s** (the run then ends by itself) | 5.5 s |
+| Median distance from target, last 10 s | — | **1.2 mm** |
+| Maximum distance from target, last 10 s | — | 2.9 mm |
+| Frames within 2 mm, last 10 s | — | 89 % |
+| Delay from camera frame to servo command (median) | 11 ms | 12 ms |
 
-| Run 30 (best run, black cardboard surface) | |
-|---|---|
-| Time to reach the centre from 134 mm | ≈ 2 s |
-| Median distance from target, last 10 s | **1.3 mm** |
-| Maximum distance from target, last 10 s | 3.0 mm |
-| Frames within 2 mm, last 10 s | 79 % |
-| Delay from camera frame to servo command (median) | 11 ms |
+<p align="center"><img src="docs/images/run_hold60s_response.png" width="80%" alt="Ball position, distance from target and servo commands during the 60 s run"></p>
 
-Over repeated runs the median error varies between about 1.3 and 5 mm. The remaining limit is the
-plate surface rather than the controller: a cardboard sheet glued on the plate is slightly wavy and has
-small grooves at the tape joints, where the ball can stick.
-The raw data of this run is in [`data/`](data/). The figure is produced by
+These are the best runs of 27 November. The 60 s run used an integral gain of 1.5; the current
+[`config.json`](config.json) uses 3, which brings the ball to rest sooner. Over repeated runs the time
+to come to rest varies between about 4 and 20 s, and the median error of a 60 s run between about 1.2 and 3 mm. The remaining limit is
+the plate surface rather than the controller: a cardboard sheet glued on the plate is slightly wavy, and
+the ball tends to stop in small hollows a few millimetres from the centre. The light matters too: when
+the daylight fades, the vision noise doubles and the plate starts to hunt.
+The raw data of both runs is in [`data/`](data/). The figure is produced by
 [`analysis/plot_readme.py`](analysis/plot_readme.py).
 
 ## How it works
@@ -86,11 +97,13 @@ flowchart LR
 - **PID in the acceleration domain:** the controller asks for an acceleration and converts it to a
   servo command with the identified gain. Both axes then behave the same, even though one servo
   linkage is about half as effective as the other. The integral term learns the true level position
-  of the plate during the run.
+  of the plate during the run; it is paused while the ball moves faster than 50 mm/s, so a ball rolled
+  onto the plate does not wind it up.
 - **Friction handling:**
   - **Friction compensation:** a small extra push towards the target when the ball is almost still.
   - **Unstick mode:** a temporary, ramped extra tilt when the ball is stuck far from the target.
-  - **Dither:** an 8 µs alternating component that breaks static friction.
+  - **Dither:** a 15 µs alternating component that breaks static friction. With 8 µs the ball often
+    sat a few millimetres off the centre for 10–20 s.
 - **Smooth commands:** a slew-rate limit of 30 µs per frame.
 - **Tuning:** the gains were first tuned in a simulator ([`simulate.py`](simulate.py)) that models delays,
   servo backlash, static friction and camera noise. They were then refined on the real machine.
@@ -112,15 +125,16 @@ Most of the improvements came from finding physical causes rather than from chan
 - **Reflections:** the clear tape over the markers caused glare that made them disappear at certain
   tilt angles. Markers printed on matte paper and fixed with double-sided tape solved it.
 - **Lighting:** a strong lamp directly above the plate created a bright hotspot that hid the ball's
-  colour. Diffuse light from the side works best.
+  colour. Diffuse light from the side works best. When the daylight fades, the position noise doubles
+  and the controller turns it into plate motion, so the lamp stays on in the evening.
 - **Surface:** a soft, wavy cardboard surface creates a ±40 µs "dead zone" where the ball does not
   move, and differences from run to run. Gluing the whole sheet down and flattening a raised tape
   joint gave the best runs. A hard, flat matte surface is the next step.
 - **Ending a run:** the servos hold their position after the pulses stop, so the final tilt decides
-  whether the ball stays still. The run now ends only when the ball has settled at the centre, with
-  the plate at the learned level position.
-- **Jerky commands:** fast command changes made the plate vibrate and the ball harder to hold.
-  Smoother commands (slew-rate limit) worked better.
+  whether the ball stays still. A run now ends as soon as the ball has stayed within 3 mm of the
+  centre for 2 s, with the plate at the learned level position.
+- **Jerky commands:** large, fast command changes made the plate vibrate and the ball harder to hold,
+  so the commands are slew-rate limited. A small, fast dither, on the other hand, helps.
 
 The full lab notebook of every run is in [`docs/lab_notebook.md`](docs/lab_notebook.md).
 
@@ -135,8 +149,8 @@ The full lab notebook of every run is in [`docs/lab_notebook.md`](docs/lab_noteb
 | `test_firmware.py` | Bench test of the firmware (servo power off) |
 | `analysis/` | System identification, tuning and plotting scripts |
 | `firmware/` | Arduino UNO firmware |
-| `data/` | Log of the run shown above (one JSON line per camera frame) |
-| `docs/images/` | Renders and figures |
+| `data/` | Logs of the runs shown above and of run 30 (one JSON line per camera frame) |
+| `docs/images/` | Renders, figures and the demo clip |
 | `docs/lab_notebook.md` | Record of every run and design decision |
 | `docs/aruco_markers_16mm.pdf` | Printable sheet with the four markers |
 
@@ -148,8 +162,13 @@ Tested on Windows 11 with Python 3.14.
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python balance.py                          # preview: camera and controller, servos NOT moved
-.venv\Scripts\python balance.py --active --duration 30   # active run (needs the firmware and servo power)
+.venv\Scripts\python balance.py --active --on-sight      # active run (needs the firmware and servo power)
 ```
+
+With `--on-sight` the plate is held level and the control starts as soon as the ball is rolled onto
+it. A run lasts at most 60 s and ends by itself once the ball has stayed within 3 mm of the centre for
+2 s (`--fixed-duration` always runs the whole `--duration`). `--record` saves the annotated camera
+view to an MP4 file.
 
 Other options: `--circle R T` makes the ball follow a circle of radius R mm, completing one lap every
 T seconds. `--target X Y` holds the ball at another point. `--wait-radius R` arms the servos with the
