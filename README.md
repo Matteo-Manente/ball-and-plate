@@ -93,9 +93,13 @@ flowchart LR
 - Designed in SolidWorks over many revisions (v01 → v023).
 
 <p align="center">
-  <img src="docs/images/render_gimbal.png" width="32%" alt="Exploded view of the 3D-printed gimbal">
-  <img src="docs/images/render_actuation.png" width="32%" alt="Actuation: servo, lever and push rod">
-  <img src="docs/images/render_exploded.png" width="32%" alt="Exploded view of the whole machine">
+  <img src="docs/images/assembly.gif" width="70%" alt="The machine assembling itself from a fully exploded view">
+  <br><sub>From the fully exploded view to the assembled machine (CAD).</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/render_gimbal.png" width="48%" alt="Exploded view of the 3D-printed gimbal">
+  <img src="docs/images/render_actuation.png" width="48%" alt="Actuation: two servos, one per axis, each with lever and push rod under the plate">
 </p>
 
 ### Vision ([`bp/vision.py`](bp/vision.py))
@@ -137,8 +141,15 @@ flowchart LR
   servo backlash, static friction and camera noise. They were then refined on the real machine.
 
 ### Firmware and safety ([`firmware/`](firmware/BallPlateBalance/BallPlateBalance.ino))
-- **Hardware:** an Arduino UNO drives the servos through a PCA9685 PWM board over a simple text
-  protocol (115200 baud).
+- **Hardware:** the PC sends commands to an Arduino UNO over USB with a simple text protocol
+  (115200 baud); the Arduino drives the servos through a PCA9685 PWM board.
+- **Wiring:** the PCA9685 is connected to the Arduino by I²C (SDA → A4, SCL → A5) plus 5 V and ground.
+  The servos get their own power from the DC jack, through the screw terminal of the PCA9685. The cables
+  leave the Arduino compartment through a slot in its wall.
+
+<p align="center">
+  <img src="docs/images/render_electronics.png" width="80%" alt="Base without its covers: Arduino UNO, PCA9685 board, DC jack, the two servos and the wiring between them">
+</p>
 - **Command limits:** commands are applied immediately but rate-limited, and anything beyond ±250 µs
   from the stored level position is rejected.
 - **Watchdog:** with no commands for 300 ms the plate returns level, and after 1.5 s the servo outputs
