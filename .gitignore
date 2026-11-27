@@ -20,3 +20,6 @@ cad/
 
 # Review sheets (local only)
 review_*.png
+
+# Local SolidWorks render workspace
+render_work/
