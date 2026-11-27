@@ -22,27 +22,55 @@ computer vision, state estimation, system identification and feedback control.
 
 ## Result
 
-The ball is rolled onto the plate, already moving, and the control starts as soon as it is seen.
+Two different tests answer two different questions. In both, the ball is rolled onto the plate,
+already moving, and the control starts as soon as the camera sees it.
 
-| | Run that ends when the ball is at rest (the clip above) | 60 s run |
-|---|---|---|
-| Start | rolled in ≈ 100 mm from the centre | rolled in ≈ 64 mm from the centre |
-| Within 5 mm of the centre after | 3.7 s | ≈ 2 s |
-| At rest (within 3 mm for 2 s in a row) from | **4.3 s** (the run then ends by itself) | 5.5 s |
-| Median distance from target, last 10 s | — | **1.2 mm** |
-| Maximum distance from target, last 10 s | — | 2.9 mm |
-| Frames within 2 mm, last 10 s | — | 89 % |
-| Delay from camera frame to servo command (median) | 11 ms | 12 ms |
+**Conditions:** orange ping-pong ball (40 mm) on a black matte cardboard sheet glued to the plate,
+diffuse light from the side, delay from camera frame to servo command 11–15 ms (median).
+
+### 1. Bringing the ball to rest — the clip at the top
+
+*How fast does a ball rolled onto the plate come to rest in the centre?* The run ends by itself once
+the ball has stayed within 3 mm of the centre for 2 s; then the plate returns level and the servos
+are switched off. Current configuration ([`config.json`](config.json)).
+
+| Run shown in the clip (27 Nov, 16:37) | |
+|---|---|
+| Start | rolled in ≈ 100 mm from the centre |
+| Within 5 mm of the centre after | 3.7 s |
+| At rest (within 3 mm for 2 s in a row) from | **4.3 s** |
+| Distance from the centre after the servos are switched off | 1.1 mm |
+
+<p align="center"><img src="docs/images/run_settle_response.png" width="80%" alt="Ball position, distance from target and servo commands during the run shown in the clip"></p>
+
+**Repeatability:** in all 5 runs with this configuration (starts 54–100 mm from the centre) the ball
+came to rest and the run ended by itself, after 4.3, 9.3, 12.2, 14.5 and 18.9 s (median 12.2 s). The
+ball never left the plate. The clip shows the fastest run.
+
+### 2. Holding the ball — a 60 s run
+
+*Once the ball is in the centre, how precisely is it held there?* The run lasts a fixed 60 s
+(`--fixed-duration`). This run used an earlier configuration: integral gain 1.5 instead of the current
+3, and no pause of the integral while the ball moves fast. Gains, dither and limits were the same.
+
+| 60 s run (27 Nov, 16:09) | |
+|---|---|
+| Start | rolled in ≈ 64 mm from the centre |
+| Median distance from target, last 10 s | **1.2 mm** |
+| Maximum distance from target, last 10 s | 2.9 mm |
+| Frames within 2 mm, last 10 s | 89 % |
 
 <p align="center"><img src="docs/images/run_hold60s_response.png" width="80%" alt="Ball position, distance from target and servo commands during the 60 s run"></p>
 
-These are the best runs of 27 November. The 60 s run used an integral gain of 1.5; the current
-[`config.json`](config.json) uses 3, which brings the ball to rest sooner. Over repeated runs the time
-to come to rest varies between about 4 and 20 s, and the median error of a 60 s run between about 1.2 and 3 mm. The remaining limit is
-the plate surface rather than the controller: a cardboard sheet glued on the plate is slightly wavy, and
-the ball tends to stop in small hollows a few millimetres from the centre. The light matters too: when
-the daylight fades, the vision noise doubles and the plate starts to hunt.
-The raw data of both runs is in [`data/`](data/). The figure is produced by
+This is the best of the 60 s runs; over repeated runs the median distance in the last 10 s varies
+between about 1.2 and 3 mm.
+
+### What limits the result
+
+The plate surface rather than the controller: the cardboard sheet is slightly wavy, and the ball tends
+to stop in small hollows a few millimetres from the centre, so results vary from run to run. The light
+matters too: when the daylight fades, the vision noise doubles and the plate starts to hunt.
+The raw data of both runs is in [`data/`](data/). The figures are produced by
 [`analysis/plot_readme.py`](analysis/plot_readme.py).
 
 ## How it works
