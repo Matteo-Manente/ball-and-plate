@@ -1,0 +1,82 @@
+﻿kp=   7 kd=   4 ki=  2 dith=0  fail=0 nom=0.79 slow=1.55 G-35=1.40 friction=4.80  t2mm=6.0  score=9.12
+kp=   7 kd=   4 ki=  2 dith=6  fail=0 nom=0.71 slow=2.55 G-35=2.03 friction=3.36  t2mm=15.8  score=10.22
+kp=   7 kd=   4 ki=  4 dith=0  fail=0 nom=1.18 slow=2.28 G-35=2.62 friction=3.69  t2mm=11.9  score=10.96
+kp=   7 kd=   4 ki=  4 dith=6  fail=0 nom=1.22 slow=1.91 G-35=3.06 friction=2.47  t2mm=12.3  score=9.90
+kp=   7 kd=   4 ki=  7 dith=0  fail=0 nom=1.35 slow=1.98 G-35=4.33 friction=4.93  t2mm=16.0  score=14.19
+kp=   7 kd=   4 ki=  7 dith=6  fail=0 nom=1.83 slow=2.73 G-35=4.40 friction=4.93  t2mm=16.0  score=15.49
+kp=   7 kd=   5 ki=  2 dith=0  fail=0 nom=1.00 slow=1.21 G-35=1.03 friction=2.56  t2mm=6.0  score=6.40
+kp=   7 kd=   5 ki=  2 dith=6  fail=0 nom=0.96 slow=1.12 G-35=0.91 friction=2.63  t2mm=6.0  score=6.23
+kp=   7 kd=   5 ki=  4 dith=0  fail=0 nom=1.35 slow=2.46 G-35=3.94 friction=4.16  t2mm=15.8  score=13.48
+kp=   7 kd=   5 ki=  4 dith=6  fail=0 nom=1.13 slow=2.29 G-35=4.36 friction=2.88  t2mm=15.9  score=12.25
+kp=   7 kd=   5 ki=  7 dith=0  fail=0 nom=1.59 slow=2.47 G-35=4.53 friction=4.16  t2mm=16.0  score=14.35
+kp=   7 kd=   5 ki=  7 dith=6  fail=0 nom=1.62 slow=2.09 G-35=4.53 friction=4.17  t2mm=16.0  score=14.00
+kp=   7 kd= 6.5 ki=  2 dith=0  fail=0 nom=1.57 slow=1.74 G-35=1.81 friction=2.02  t2mm=6.9  score=7.83
+kp=   7 kd= 6.5 ki=  2 dith=6  fail=0 nom=1.52 slow=1.90 G-35=2.06 friction=2.10  t2mm=6.9  score=8.29
+kp=   7 kd= 6.5 ki=  4 dith=0  fail=0 nom=1.47 slow=2.02 G-35=3.91 friction=3.30  t2mm=10.8  score=11.78
+kp=   7 kd= 6.5 ki=  4 dith=6  fail=0 nom=1.44 slow=2.15 G-35=4.07 friction=3.29  t2mm=9.1  score=11.86
+kp=   7 kd= 6.5 ki=  7 dith=0  fail=0 nom=1.56 slow=2.43 G-35=4.55 friction=3.06  t2mm=15.8  score=13.17
+kp=   7 kd= 6.5 ki=  7 dith=6  fail=0 nom=1.55 slow=2.40 G-35=4.64 friction=3.70  t2mm=16.0  score=13.90
+kp=   9 kd=   4 ki=  2 dith=0  fail=0 nom=0.63 slow=1.53 G-35=2.52 friction=4.22  t2mm=7.0  score=9.60
+kp=   9 kd=   4 ki=  2 dith=6  fail=0 nom=0.84 slow=1.85 G-35=2.76 friction=2.90  t2mm=11.7  score=9.53
+kp=   9 kd=   4 ki=  4 dith=0  fail=0 nom=0.91 slow=1.13 G-35=1.88 friction=1.88  t2mm=6.0  score=6.40
+kp=   9 kd=   4 ki=  4 dith=6  fail=0 nom=0.84 slow=1.54 G-35=1.92 friction=1.74  t2mm=8.3  score=6.87
+kp=   9 kd=   4 ki=  7 dith=0  fail=0 nom=1.11 slow=1.90 G-35=3.08 friction=2.07  t2mm=11.3  score=9.29
+kp=   9 kd=   4 ki=  7 dith=6  fail=0 nom=1.09 slow=1.51 G-35=2.61 friction=2.64  t2mm=13.2  score=9.18
+kp=   9 kd=   5 ki=  2 dith=0  fail=0 nom=0.99 slow=1.23 G-35=1.88 friction=1.66  t2mm=5.9  score=6.35
+kp=   9 kd=   5 ki=  2 dith=6  fail=0 nom=1.19 slow=1.14 G-35=1.42 friction=1.72  t2mm=6.1  score=6.08
+kp=   9 kd=   5 ki=  4 dith=0  fail=0 nom=0.38 slow=0.80 G-35=1.85 friction=2.49  t2mm=4.5  score=5.97
+kp=   9 kd=   5 ki=  4 dith=6  fail=0 nom=0.45 slow=1.30 G-35=1.67 friction=2.17  t2mm=9.7  score=6.56
+kp=   9 kd=   5 ki=  7 dith=0  fail=0 nom=0.66 slow=1.73 G-35=3.41 friction=3.20  t2mm=14.9  score=10.49
+kp=   9 kd=   5 ki=  7 dith=6  fail=0 nom=0.80 slow=1.61 G-35=3.33 friction=2.83  t2mm=15.6  score=10.13
+kp=   9 kd= 6.5 ki=  2 dith=0  fail=0 nom=1.25 slow=1.41 G-35=1.68 friction=2.33  t2mm=6.9  score=7.37
+kp=   9 kd= 6.5 ki=  2 dith=6  fail=0 nom=1.31 slow=1.48 G-35=1.83 friction=2.28  t2mm=7.4  score=7.65
+kp=   9 kd= 6.5 ki=  4 dith=0  fail=0 nom=0.78 slow=1.23 G-35=1.77 friction=2.07  t2mm=6.4  score=6.50
+kp=   9 kd= 6.5 ki=  4 dith=6  fail=0 nom=0.80 slow=0.95 G-35=1.91 friction=1.89  t2mm=5.1  score=6.07
+kp=   9 kd= 6.5 ki=  7 dith=0  fail=0 nom=0.98 slow=1.82 G-35=3.22 friction=2.34  t2mm=14.4  score=9.79
+kp=   9 kd= 6.5 ki=  7 dith=6  fail=0 nom=0.85 slow=1.80 G-35=2.65 friction=2.59  t2mm=14.6  score=9.34
+kp=  12 kd=   4 ki=  2 dith=0  fail=0 nom=0.86 slow=1.62 G-35=1.92 friction=2.32  t2mm=5.4  score=7.27
+kp=  12 kd=   4 ki=  2 dith=6  fail=0 nom=0.81 slow=1.24 G-35=1.90 friction=2.31  t2mm=6.7  score=6.93
+kp=  12 kd=   4 ki=  4 dith=0  fail=0 nom=0.64 slow=1.03 G-35=1.50 friction=2.44  t2mm=11.5  score=6.77
+kp=  12 kd=   4 ki=  4 dith=6  fail=0 nom=0.42 slow=1.47 G-35=1.70 friction=2.60  t2mm=12.2  score=7.41
+kp=  12 kd=   4 ki=  7 dith=0  fail=0 nom=0.61 slow=1.01 G-35=1.75 friction=1.71  t2mm=8.4  score=5.93
+kp=  12 kd=   4 ki=  7 dith=6  fail=0 nom=0.41 slow=1.07 G-35=1.77 friction=1.80  t2mm=12.3  score=6.27
+kp=  12 kd=   5 ki=  2 dith=0  fail=0 nom=0.98 slow=1.40 G-35=2.07 friction=2.12  t2mm=7.9  score=7.36
+kp=  12 kd=   5 ki=  2 dith=6  fail=0 nom=1.02 slow=1.21 G-35=1.97 friction=1.78  t2mm=7.2  score=6.71
+kp=  12 kd=   5 ki=  4 dith=0  fail=0 nom=0.60 slow=1.18 G-35=1.08 friction=0.93  t2mm=4.2  score=4.22
+kp=  12 kd=   5 ki=  4 dith=6  fail=0 nom=0.55 slow=1.21 G-35=1.27 friction=1.13  t2mm=4.1  score=4.57
+kp=  12 kd=   5 ki=  7 dith=0  fail=0 nom=0.52 slow=0.82 G-35=1.82 friction=1.56  t2mm=3.4  score=5.06
+kp=  12 kd=   5 ki=  7 dith=6  fail=0 nom=0.42 slow=1.10 G-35=1.78 friction=1.48  t2mm=4.5  score=5.23
+kp=  12 kd= 6.5 ki=  2 dith=0  fail=0 nom=1.15 slow=1.29 G-35=1.11 friction=1.70  t2mm=6.3  score=5.87
+kp=  12 kd= 6.5 ki=  2 dith=6  fail=0 nom=1.20 slow=1.26 G-35=1.40 friction=1.54  t2mm=6.8  score=6.07
+kp=  12 kd= 6.5 ki=  4 dith=0  fail=0 nom=0.52 slow=0.80 G-35=0.97 friction=1.46  t2mm=4.9  score=4.24
+kp=  12 kd= 6.5 ki=  4 dith=6  fail=0 nom=0.52 slow=0.66 G-35=0.70 friction=0.80  t2mm=4.9  score=3.18
+kp=  12 kd= 6.5 ki=  7 dith=0  fail=0 nom=0.59 slow=1.04 G-35=1.58 friction=2.02  t2mm=7.8  score=6.01
+kp=  12 kd= 6.5 ki=  7 dith=6  fail=0 nom=0.49 slow=0.93 G-35=1.19 friction=1.48  t2mm=3.8  score=4.48
+kp=  15 kd=   4 ki=  2 dith=0  fail=0 nom=0.83 slow=1.14 G-35=1.60 friction=1.73  t2mm=4.3  score=5.74
+kp=  15 kd=   4 ki=  2 dith=6  fail=0 nom=0.81 slow=1.09 G-35=1.50 friction=1.72  t2mm=4.1  score=5.53
+kp=  15 kd=   4 ki=  4 dith=0  fail=0 nom=0.55 slow=0.95 G-35=1.96 friction=1.04  t2mm=5.9  score=5.10
+kp=  15 kd=   4 ki=  4 dith=6  fail=0 nom=0.63 slow=1.04 G-35=1.70 friction=1.58  t2mm=5.6  score=5.51
+kp=  15 kd=   4 ki=  7 dith=0  fail=0 nom=0.54 slow=1.07 G-35=0.68 friction=0.85  t2mm=4.2  score=3.57
+kp=  15 kd=   4 ki=  7 dith=6  fail=0 nom=0.53 slow=1.09 G-35=1.41 friction=1.30  t2mm=4.6  score=4.79
+kp=  15 kd=   5 ki=  2 dith=0  fail=0 nom=0.98 slow=1.01 G-35=1.53 friction=1.40  t2mm=4.7  score=5.39
+kp=  15 kd=   5 ki=  2 dith=6  fail=0 nom=0.95 slow=0.95 G-35=1.61 friction=1.26  t2mm=5.3  score=5.29
+kp=  15 kd=   5 ki=  4 dith=0  fail=0 nom=0.64 slow=0.90 G-35=1.29 friction=1.20  t2mm=4.5  score=4.48
+kp=  15 kd=   5 ki=  4 dith=6  fail=0 nom=0.57 slow=0.80 G-35=0.97 friction=0.62  t2mm=4.8  score=3.44
+kp=  15 kd=   5 ki=  7 dith=0  fail=0 nom=0.38 slow=0.90 G-35=1.01 friction=1.42  t2mm=4.1  score=4.13
+kp=  15 kd=   5 ki=  7 dith=6  fail=0 nom=0.45 slow=0.82 G-35=1.06 friction=1.25  t2mm=3.7  score=3.95
+kp=  15 kd= 6.5 ki=  2 dith=0  fail=0 nom=1.10 slow=1.22 G-35=1.19 friction=1.46  t2mm=5.8  score=5.55
+kp=  15 kd= 6.5 ki=  2 dith=6  fail=0 nom=1.15 slow=1.13 G-35=1.05 friction=1.45  t2mm=5.9  score=5.36
+kp=  15 kd= 6.5 ki=  4 dith=0  fail=0 nom=0.55 slow=0.82 G-35=0.86 friction=0.68  t2mm=4.8  score=3.39
+kp=  15 kd= 6.5 ki=  4 dith=6  fail=0 nom=0.60 slow=0.77 G-35=0.81 friction=0.59  t2mm=4.7  score=3.24
+kp=  15 kd= 6.5 ki=  7 dith=0  fail=0 nom=0.38 slow=0.45 G-35=0.67 friction=0.95  t2mm=3.6  score=2.80
+kp=  15 kd= 6.5 ki=  7 dith=6  fail=0 nom=0.40 slow=0.67 G-35=0.63 friction=0.67  t2mm=3.6  score=2.73
+
+BEST:
+(np.float64(2.7317145831164753), 15, 6.5, 7, 6, 0, {'nom': np.float64(0.3964400906754955), 'slow': np.float64(0.6701562480053609), 'G-35': np.float64(0.6296693831530548), 'friction': np.float64(0.6712488612825929)}, np.float64(3.64199999999971))
+(np.float64(2.8043983081603074), 15, 6.5, 7, 0, 0, {'nom': np.float64(0.3813660038561469), 'slow': np.float64(0.4498995906816603), 'G-35': np.float64(0.6662031700659322), 'friction': np.float64(0.9493795435565959)}, np.float64(3.5754999999997175))
+(np.float64(3.1841626154071507), 12, 6.5, 4, 6, 0, {'nom': np.float64(0.5234598642301935), 'slow': np.float64(0.664636261548092), 'G-35': np.float64(0.6997367764147846), 'friction': np.float64(0.8038797132140829)}, np.float64(4.924499999999979))
+(np.float64(3.2397201355356637), 15, 6.5, 4, 6, 0, {'nom': np.float64(0.5960724028077529), 'slow': np.float64(0.7681476665729929), 'G-35': np.float64(0.8077849971441494), 'friction': np.float64(0.5936150690107765)}, np.float64(4.740999999999918))
+(np.float64(3.3880135519582657), 15, 6.5, 4, 0, 0, {'nom': np.float64(0.5468132703262826), 'slow': np.float64(0.8193727181538129), 'G-35': np.float64(0.8625658557086194), 'friction': np.float64(0.6785117077695568)}, np.float64(4.807499999999941))
+(np.float64(3.4389684860707614), 15, 5, 4, 6, 0, {'nom': np.float64(0.5723824046977732), 'slow': np.float64(0.7955818325472374), 'G-35': np.float64(0.9749547607848916), 'friction': np.float64(0.6169494880408652)}, np.float64(4.790999999999935))
+(np.float64(3.570989322198775), 15, 4, 7, 0, 0, {'nom': np.float64(0.5413639953545539), 'slow': np.float64(1.0686368943220068), 'G-35': np.float64(0.6829192976069637), 'friction': np.float64(0.8539691349152756)}, np.float64(4.240999999999751))
+(np.float64(3.9534863850807755), 15, 5, 7, 6, 0, {'nom': np.float64(0.448448803064381), 'slow': np.float64(0.8207036699012602), 'G-35': np.float64(1.064309057146277), 'friction': np.float64(1.2524748549688864)}, np.float64(3.6754999999997064))

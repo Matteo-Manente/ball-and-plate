@@ -1,0 +1,5 @@
+opencv-contrib-python==5.1.0.95
+numpy==2.5.5
+pyserial==3.5
+cv2_enumerate_cameras==1.4.0
+matplotlib==3.11.2

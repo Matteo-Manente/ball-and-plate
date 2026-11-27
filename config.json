@@ -1,0 +1,28 @@
+{
+  "port": "COM4",
+  "x": {
+    "gain": -2.05,
+    "pwm_level": 1527.0,
+    "limit_us": 150.0,
+    "limit_max_us": 180.0
+  },
+  "y": {
+    "gain": -1.75,
+    "pwm_level": 1205.0,
+    "limit_us": 150.0,
+    "limit_max_us": 220.0
+  },
+  "control": {
+    "kp": 24.0,
+    "kd": 8.0,
+    "ki": 1.5,
+    "dither_us": 8.0,
+    "max_step_us": 30.0,
+    "actuation_delay_s": 0.1,
+    "integral_max_mm_s2": 150.0,
+    "friction_comp_mm_s2": 60.0,
+    "unstick_extra_us": 80.0,
+    "unstick_distance_mm": 5.0,
+    "firmware_limit_us": 250.0
+  }
+}
