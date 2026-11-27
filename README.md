@@ -34,7 +34,7 @@ diffuse light from the side, delay from camera frame to servo command 11–15 ms
 the ball has stayed within 3 mm of the centre for 2 s; then the plate returns level and the servos
 are switched off. Current configuration ([`config.json`](config.json)).
 
-| Run shown in the clip (27 Nov, 16:37) | |
+| Run shown in the clip | |
 |---|---|
 | Start | rolled in ≈ 100 mm from the centre |
 | Within 5 mm of the centre after | 3.7 s |
@@ -53,7 +53,7 @@ ball never left the plate. The clip shows the fastest run.
 (`--fixed-duration`). This run used an earlier configuration: integral gain 1.5 instead of the current
 3, and no pause of the integral while the ball moves fast. Gains, dither and limits were the same.
 
-| 60 s run (27 Nov, 16:09) | |
+| 60 s run | |
 |---|---|
 | Start | rolled in ≈ 64 mm from the centre |
 | Median distance from target, last 10 s | **1.2 mm** |
