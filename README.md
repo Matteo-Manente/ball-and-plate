@@ -152,16 +152,16 @@ flowchart LR
 - **Wiring:** the PCA9685 is connected to the Arduino by I²C (SDA → A4, SCL → A5) plus 5 V and ground.
   The servos get their own power from the DC jack, through the screw terminal of the PCA9685. The cables
   leave the Arduino compartment through a slot in its wall.
-
-<p align="center">
-  <img src="docs/images/render_electronics.png" width="80%" alt="Base without its covers: Arduino UNO, PCA9685 board, DC jack, the two servos and the wiring between them">
-</p>
 - **Command limits:** commands are applied immediately but rate-limited, and anything beyond ±250 µs
   from the stored level position is rejected.
 - **Watchdog:** with no commands for 300 ms the plate returns level, and after 1.5 s the servo outputs
   are switched off.
 - **Testing:** [`test_firmware.py`](test_firmware.py) checks the firmware's limits and
   watchdog.
+
+<p align="center">
+  <img src="docs/images/render_electronics.png" width="80%" alt="Base without its covers: Arduino UNO, PCA9685 board, DC jack, the two servos and the wiring between them">
+</p>
 
 ## What I learned from the hardware
 
