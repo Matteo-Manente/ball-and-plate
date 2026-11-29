@@ -94,6 +94,9 @@ flowchart LR
 - 210 × 210 mm plate (200 × 200 mm usable) on a **3D-printed two-axis gimbal (universal joint)**.
 - Two MG996R servos, each with a lever and a push rod acting on the plate 75 mm from the gimbal axis.
 - The camera sits on a portal above the plate. Four ArUco markers on printed side holders mark the plate.
+- **CAD:** the complete SolidWorks model is in [`CAD/`](CAD/). Open `ball_and_plate.SLDASM`
+  (SolidWorks 2025 or later). For other CAD programs, `ball_and_plate_step.zip` contains the whole
+  assembly as a STEP file. The wiring part shows an indicative cable route.
 
 <p align="center">
   <img src="docs/images/assembly.gif" width="70%" alt="The machine assembling itself from a fully exploded view">
@@ -191,6 +194,7 @@ The full lab notebook of every run is in [`docs/lab_notebook.md`](docs/lab_noteb
 | `test_firmware.py` | Bench test of the firmware (servo power off) |
 | `analysis/` | System identification, tuning and plotting scripts |
 | `firmware/` | Arduino UNO firmware |
+| `CAD/` | Complete SolidWorks model (`ball_and_plate.SLDASM`) and the assembly as STEP (zipped) |
 | `data/` | Logs of the runs shown above and of run 30 (one JSON line per camera frame) |
 | `docs/images/` | Renders, figures and the demo clip |
 | `docs/lab_notebook.md` | Record of every run and design decision |

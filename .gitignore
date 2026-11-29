@@ -15,8 +15,8 @@ simulation.png
 # Local working notes for the CAD renders
 *_Codex.md
 
-# SolidWorks files: to be added with English names
-cad/
+# SolidWorks lock files (created while a model is open)
+~$*
 
 # Review sheets (local only)
 review_*.png

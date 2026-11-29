@@ -5,3 +5,5 @@
 *.SLDPRT binary
 *.SLDASM binary
 *.STEP binary
+*.zip binary
+*.gif binary
