@@ -20,8 +20,6 @@ computer vision, state estimation, system identification and feedback control.
   <img src="docs/images/camera_frame.jpg" width="48%" alt="Camera view with the four ArUco markers and the detected ball">
 </p>
 
-<!-- Video: add the link here when it is online, e.g. [▶ Watch the video (1 min)](https://youtu.be/...) -->
-
 ## Result
 
 Two different tests answer two different questions. In both, the ball is rolled onto the plate,
@@ -53,7 +51,7 @@ ball never left the plate. The clip shows the fastest run.
 
 *Once the ball is in the centre, how precisely is it held there?* The run lasts a fixed 60 s
 (`--fixed-duration`). This run used an earlier configuration: integral gain 1.5 instead of the current
-3, and no pause of the integral while the ball moves fast. Gains, dither and limits were the same.
+3, and no pause of the integral while the ball moves fast. The other gains, dither and limits were the same.
 
 | 60 s run | |
 |---|---|
@@ -127,19 +125,20 @@ flowchart LR
 ### Model and control ([`bp/controller.py`](bp/controller.py))
 - **System identification:** from logged runs, each axis follows
   `p̈ = G · (u(t − τ) − u_eq)`, with G ≈ −2.05 and −1.75 mm/s² per µs of servo pulse and a total
-  delay τ ≈ 0.1 s ([`analysis/`](analysis/)).
+  delay τ ≈ 0.1 s ([`identify_from_logs.py`](analysis/identify_from_logs.py)).
 - **Kalman filter (per axis):** smooths the measured position, estimates the velocity and rejects
   outliers.
 - **Smith predictor:** predicts where the ball will be when the new command actually takes effect,
   using the commands already sent.
 - **PID in the acceleration domain:** the controller asks for an acceleration and converts it to a
-  servo command with the identified gain. Both axes then behave the same, even though one servo
-  linkage is about half as effective as the other. The integral term learns the true level position
+  servo command with the identified gain. Both axes then behave the same, even though the
+  two servo linkages have different gains. The integral term learns the true level position
   of the plate during the run; it is paused while the ball moves faster than 50 mm/s, so a ball rolled
   onto the plate does not wind it up.
 - **Friction handling:**
   - **Friction compensation:** a small extra push towards the target when the ball is almost still.
-  - **Unstick mode:** a temporary, ramped extra tilt when the ball is stuck far from the target.
+  - **Unstick mode:** a temporary, ramped extra tilt when the ball is stuck more than 5 mm from
+    the target.
   - **Dither:** a 15 µs alternating component that breaks static friction. With 8 µs the ball often
     sat a few millimetres off the centre for 10–20 s.
 - **Smooth commands:** a slew-rate limit of 30 µs per frame.

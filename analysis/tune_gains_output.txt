@@ -1,4 +1,4 @@
-﻿kp=   7 kd=   4 ki=  2 dith=0  fail=0 nom=0.79 slow=1.55 G-35=1.40 friction=4.80  t2mm=6.0  score=9.12
+kp=   7 kd=   4 ki=  2 dith=0  fail=0 nom=0.79 slow=1.55 G-35=1.40 friction=4.80  t2mm=6.0  score=9.12
 kp=   7 kd=   4 ki=  2 dith=6  fail=0 nom=0.71 slow=2.55 G-35=2.03 friction=3.36  t2mm=15.8  score=10.22
 kp=   7 kd=   4 ki=  4 dith=0  fail=0 nom=1.18 slow=2.28 G-35=2.62 friction=3.69  t2mm=11.9  score=10.96
 kp=   7 kd=   4 ki=  4 dith=6  fail=0 nom=1.22 slow=1.91 G-35=3.06 friction=2.47  t2mm=12.3  score=9.90

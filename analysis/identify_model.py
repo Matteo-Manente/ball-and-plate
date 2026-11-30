@@ -9,7 +9,10 @@ for each axis:
 Log coordinates: "rectified px" (830 x 660 between the marker centres), about 3.55 units per mm.
 Everything is converted to mm here.
 
-Usage:  python analysis/identify_model.py [folder with the logs]
+These values (identified_model_old_logs.json; y axis pointing down) were superseded by the runs with
+ARM DIRECT: see identify_from_logs.py and config.json. The old logs are not in the repository.
+
+Usage:  python analysis/identify_model.py [folder with the logs]   (default: BALL_PLATE_OLD_LOGS or old_logs/)
 """
 import glob
 import json
@@ -19,8 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-ORIGINAL = Path(os.environ.get("BALL_PLATE_OLD_LOGS",
-                               r"C:\Users\Utente\Documents\ChatGPT\Ball & Plate\Software\Visione_marker"))
+ORIGINAL = Path(os.environ.get("BALL_PLATE_OLD_LOGS", "old_logs"))
 UNITS_PER_MM = 3.55
 
 
@@ -107,7 +109,7 @@ def main():
                 f[1] += int(np.sum(sel))
         print("  " + axis + ": " + "  ".join(f"{lo}-{hi}us: {a/b*100:4.0f}% (n={b})" for (lo, hi), (a, b) in tot.items() if b))
 
-    out = Path(__file__).with_name("identified_model.json")
+    out = Path(__file__).with_name("identified_model_old_logs.json")
     out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print("\nsaved", out)
 

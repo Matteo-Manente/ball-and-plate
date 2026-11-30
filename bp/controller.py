@@ -4,7 +4,7 @@ Model of each axis (identified from the logs):   p'' = G * (u(t - tau) - u_eq)
   p   ball position (mm)            u    applied servo pulse width (us)
   G   gain (mm/s^2 per us)          tau  actuation + vision delay
 The controller works in terms of "desired acceleration" and converts it to a pulse width with G,
-so both axes (CH1 has about half the gain of CH0) have the same closed-loop dynamics.
+so both axes (whose gains are different) have the same closed-loop dynamics.
 """
 from __future__ import annotations
 

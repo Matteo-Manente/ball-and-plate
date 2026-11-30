@@ -1,4 +1,4 @@
-﻿"""English figure of one run for the README.
+"""English figure of one run for the README.
 
 python analysis/plot_readme.py data/run_20261127_160923_hold60s.jsonl docs/images/run_hold60s_response.png
 python analysis/plot_readme.py data/run_20261127_163730_settle.jsonl docs/images/run_settle_response.png

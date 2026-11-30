@@ -244,6 +244,10 @@ Run 23, start (+92, +91) mm:
   run, 4.8 mm from the centre. Since then, when the duration has elapsed, the program keeps balancing
   for at most 5 s until the ball rests (below 8 mm/s) within 3 mm for 0.3 s. Only then does it move the
   plate to the final position. The statistics exclude this phase.
+- For 10 s the ball stayed at x = −10 mm with CH0 at its lower limit (1435 µs). The plate was level
+  "for the ball" at about 1480 µs, so only 45 µs of push were left. So `x.limit_us` goes from 100 to
+  150 µs. A new field `limit_max_us` (x 180, y 220) is the mechanically verified maximum, valid with
+  the unstick mode too. The unstick mode now triggers beyond 8 mm (`unstick_distance_mm`).
 
 Run 24: in the last 10 s **median error 1.42 mm, 70 % within 2 mm, 99 % within 4 mm**, the best with
 the glued cardboard so far. At the end, however, the plate went to the mean of the commands of the last
@@ -301,10 +305,6 @@ The tape joint had been checked and pressed down.
   more smoothly.
 - The closing phase found the ball at rest in the centre after 3.6 s. At the end the ball moved by about
   8 mm and stayed there, without rolling away. The unstick mode was not needed.
-- For 10 s the ball stayed at x = −10 mm with CH0 at its lower limit (1435 µs). The plate was level
-  "for the ball" at about 1480 µs, so only 45 µs of push were left. So `x.limit_us` goes from 100 to
-  150 µs. A new field `limit_max_us` (x 180, y 220) is the mechanically verified maximum, valid with
-  the unstick mode too. The unstick mode now triggers beyond 5 mm (`unstick_distance_mm`).
 
 Done on 25/11: firmware uploaded (test passed) and travel checked without the ball. CH0 is linear up
 to ±180 µs, CH1 up to +220 and −230 µs, with no end of travel. The unstick mode is active with 80 µs.
@@ -369,7 +369,8 @@ In the simulator, with the ball starting at rest, doubling ki to 3 looked like a
 | Configuration | Ended after |
 |---|---|
 | ki 1.5, dither 15 | 32 s, 52 s (the second with `x.pwm_level` 1544) |
-| **ki 3, dither 15, integral paused above 50 mm/s** | **8.6 s, 12.2 s, 18.9 s** |
+| ki 3, dither 15, integral paused above 80 mm/s | 8.6 s |
+| **ki 3, dither 15, integral paused above 50 mm/s** | **12.2 s, 18.9 s** |
 | ki 4.5, same | never (60 s): Y integral at its limit, the plate hunting |
 
 - Moving `x.pwm_level` to the mean of the day (1544) did not help: in that run the X integral went the
@@ -383,8 +384,8 @@ In the simulator, with the ball starting at rest, doubling ki to 3 looked like a
 - **`config.json` now has ki 3, dither 15 µs and `integral_max_speed_mm_s` 50.** A hard, flat surface
   is still the next real improvement.
 
-With the new `config.json`: 16:36 ended after 14.5 s (start 95 mm). **16:37 is the best run of the day
-and the one used for the video:** the ball rolled in 106 mm from the centre, was within 3 mm after
+With the new `config.json`: 16:36 ended after 14.5 s (start 87 mm). **16:37 is the best run of the day
+and the one used for the video:** the ball rolled in 100 mm from the centre, was within 3 mm after
 4.3 s and the run ended by itself 2 s later. After the servos were switched off the ball stayed at
 (0.8, −0.7) mm. Log `20261127_163730_active.jsonl`, vision video `20261127_163730_active_vision_h264.mp4`.
 
